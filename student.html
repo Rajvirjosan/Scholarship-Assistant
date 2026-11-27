@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Sets the character encoding so symbols like ₹ display correctly -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the website responsive on mobile, tablet and desktop screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the title displayed on the browser tab -->
+    <title>Scholarship Eligibility Checker</title>
+
+    <!-- CSS starts here: controls the design, colours and animations -->
+    <style>
+
+        /* Applies the same box-sizing rule to every element */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Styles the main webpage background */
+        body {
+            font-family: Arial, sans-serif;
+            background: #e3edff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            margin: 0;
+        }
+
+        /* Main white card containing the scholarship form */
+        .box {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 30px;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Slightly lifts the card when the mouse moves over it */
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Back arrow link that returns to the home page */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 12px;
+            border-radius: 50%;
+            background: #f4f6fc;
+            color: #123b70;
+            font-size: 22px;
+            line-height: 1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Highlights the back arrow on hover or keyboard focus */
+        .back-link:hover,
+        .back-link:focus-visible {
+            background: #1769aa;
+            color: white;
+            transform: translateX(-3px);
+        }
+
+        /* Styles the main heading */
+        h2 {
+            text-align: center;
+            color: #123b70;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        /* Styles the small description below the heading */
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* Adds spacing between form fields */
+        .field {
+            margin-top: 16px;
+        }
+
+        /* Styles each input label */
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+
+        /* Holds the icon and input together */
+        .input-wrap {
+            display: flex;
+            align-items: center;
+            background: #f4f6fc;
+            border: 2px solid transparent;
+            border-radius: 9px;
+            padding: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        /* Styles the icons placed before input fields */
+        .field-icon {
+            font-size: 18px;
+            margin-right: 9px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Expands and highlights the input container when focused */
+        .input-wrap:focus-within {
+            background: white;
+            border-color: #1769aa;
+            box-shadow: 0 0 0 4px rgba(23, 105, 170, 0.12);
+            transform: scale(1.025);
+        }
+
+        /* Animates the icon when its input field receives focus */
+        .input-wrap:focus-within .field-icon {
+            transform: scale(1.25);
+        }
+
+        /* Styles text inputs and dropdown menus */
+        input,
+        select {
+            width: 100%;
+            padding: 12px 5px;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            color: #333;
+            min-width: 0;
+        }
+
+        /* Changes the cursor when hovering over dropdown menus */
+        select {
+            cursor: pointer;
+        }
+
+        /* Styles the submit button */
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Adds a hover animation to the button */
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(23, 105, 170, 0.35);
+        }
+
+        /* Adds a small click effect to the button */
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Styles the result area before it is displayed */
+        #result {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 9px;
+            display: none;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Green design for eligible students */
+        .pass {
+            display: block !important;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            animation: appear 0.4s ease;
+        }
+
+        /* Red design for students who are not eligible */
+        .fail {
+            display: block !important;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            animation: appear 0.4s ease;
+        }
+
+        /* Animation used when the result appears */
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Styles the list of reasons shown in an unsuccessful result */
+        #result ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+
+        /* Adds spacing between list items */
+        #result li {
+            margin-top: 5px;
+        }
+
+        /* Adjusts the card spacing on smaller screens */
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .box {
+                padding: 22px;
+            }
+        }
+
+    </style>
+    <!-- CSS ends here -->
+</head>
+
+<body>
+    
+
+    <!-- Main card that contains the complete scholarship checker -->
+    <div class="box">
+
+        <!-- Back arrow: returns to the home page -->
+        <a href="index.html" class="back-link" aria-label="Back to home" title="Back to home">&#8592;</a>
+
+        <!-- Main heading of the scholarship checker -->
+        <h2>🎓 Scholarship Checker</h2>
+
+        <!-- Short description to guide the student -->
+        <p class="subtitle">Check your scholarship eligibility in seconds</p>
+
+        <!-- Student name field -->
+        <div class="field">
+            <label for="name">Student Name</label>
+
+            <!-- Input wrapper holds the icon and text field together -->
+            <div class="input-wrap">
+                <span class="field-icon">👤</span>
+                <input type="text" id="name" placeholder="Enter your name">
+            </div>
+        </div>
+
+        <!-- Student's Class 12 marks field -->
+        <div class="field">
+            <label for="marks">+2 Marks (%)</label>
+
+            <!-- Icon and marks input are placed inside one wrapper -->
+            <div class="input-wrap">
+                <span class="field-icon">📊</span>
+                <input type="number" id="marks" placeholder="e.g. 78" min="0" max="100">
+            </div>
+        </div>
+
+        <!-- Student's Class 12 academic domain -->
+        <div class="field">
+            <label for="domain">+2 Domain</label>
+
+            <!-- Dropdown for selecting the student's academic stream -->
+            <div class="input-wrap">
+                <span class="field-icon">📚</span>
+                <select id="domain">
+                    <!-- <option value="">-- Select domain --</option> -->
+                    <option value="science">Science</option>
+                    <option value="commerce">Commerce</option>
+                    <option value="arts">Arts</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Family's annual income field -->
+        <div class="field">
+            <label for="income">Family Income (₹ per year)</label>
+
+            <!-- Icon and income input are placed inside one wrapper -->
+            <div class="input-wrap">
+                <span class="field-icon">💰</span>
+                <input type="number" id="income" placeholder="e.g. 200000" min="0">
+            </div>
+        </div>
+
+        <!-- Student's category selection -->
+        <div class="field">
+            <label for="category">Category</label>
+
+            <!-- Dropdown for selecting the student's category -->
+            <div class="input-wrap">
+                <span class="field-icon">🏷️</span>
+                <select id="category">
+                    <option value="">-- Select category --</option>
+                    <option value="general">General</option>
+                    <option value="sc">SC</option>
+                    <option value="obc">OBC</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Button that runs the eligibility checking function -->
+        <button type="button" onclick="checkEligibility()">
+            Check Eligibility ✨
+        </button>
+
+        <!-- Empty result container; JavaScript displays the result here -->
+        <div id="result" aria-live="polite"></div>
+
+    </div>
+    <!-- Main card ends here -->
+
+    <!-- JavaScript starts here: controls the eligibility checking logic -->
+    <script>
+
+        // Minimum marks required for each student category
+        var minMarks = {
+            general: 75,
+            obc: 70,
+            sc: 60,
+            other: 65
+        };
+
+        // Maximum annual family income allowed for this scholarship
+        var maxIncome = 250000;
+
+        // Academic domains allowed for this scholarship
+        var allowedDomains = ["science", "commerce"];
+
+        // Main function that checks the student's eligibility
+        function checkEligibility() {
+
+            // Read the values entered by the student
+            var name = document.getElementById("name").value.trim();
+            var marksText = document.getElementById("marks").value;
+            var domain = document.getElementById("domain").value;
+            var incomeText = document.getElementById("income").value;
+            var category = document.getElementById("category").value;
+
+            // Get the result container
+            var resultBox = document.getElementById("result");
+
+            // Display the result container
+            resultBox.style.display = "block";
+
+            // Clear any previous result
+            resultBox.className = "";
+            resultBox.textContent = "";
+
+            // Check whether any required field is empty
+            if (
+                name === "" ||
+                marksText === "" ||
+                domain === "" ||
+                incomeText === "" ||
+                category === ""
+            ) {
+                resultBox.className = "fail";
+                resultBox.textContent = "Please fill in all the fields.";
+                return;
+            }
+
+            // Convert marks and income from text into numbers
+            var marks = Number(marksText);
+            var income = Number(incomeText);
+
+            // Check whether marks are within the valid range
+            if (!Number.isFinite(marks) || marks < 0 || marks > 100) {
+                resultBox.className = "fail";
+                resultBox.textContent = "Marks must be between 0 and 100.";
+                return;
+            }
+
+            // Check whether income is a valid non-negative number
+            if (!Number.isFinite(income) || income < 0) {
+                resultBox.className = "fail";
+                resultBox.textContent = "Please enter a valid family income.";
+                return;
+            }
+
+            // Store all reasons for ineligibility in this array
+            var reasons = [];
+
+            // Check whether the student's marks meet the category cutoff
+            if (marks < minMarks[category]) {
+                reasons.push(
+                    "Marks should be at least " +
+                    minMarks[category] +
+                    "% for " +
+                    category.toUpperCase() +
+                    " category."
+                );
+            }
+
+            // Check whether family income is within the allowed limit
+            if (income > maxIncome) {
+                reasons.push(
+                    "Family income should not be more than ₹" + maxIncome + "."
+                );
+            }
+
+            // Check whether the selected academic domain is allowed
+            if (!allowedDomains.includes(domain)) {
+                reasons.push(
+                    "Scholarship is only for " +
+                    allowedDomains.join(" and ") +
+                    " students."
+                );
+            }
+
+            // Display the final result if the student meets every rule
+            if (reasons.length === 0) {
+
+                // Apply the green result design
+                resultBox.className = "pass";
+
+                // Create the success message safely
+                resultBox.textContent =
+                    "🎉 Congratulations " + name +
+                    "! You are ELIGIBLE for the scholarship.";
+
+            } else {
+
+                // Apply the red result design
+                resultBox.className = "fail";
+
+                // Add the heading for the rejection reasons
+                var heading = document.createElement("strong");
+                heading.textContent =
+                    "Sorry " + name + ", you are NOT eligible because:";
+
+                // Add the heading to the result container
+                resultBox.appendChild(heading);
+
+                // Create a list to display each reason separately
+                var list = document.createElement("ul");
+
+                // Loop through every reason in the reasons array
+                reasons.forEach(function(reason) {
+
+                    // Create a list item for the current reason
+                    var item = document.createElement("li");
+
+                    // Add the reason as plain text
+                    item.textContent = reason;
+
+                    // Add the list item to the reasons list
+                    list.appendChild(item);
+                });
+
+                // Add the complete reasons list to the result container
+                resultBox.appendChild(list);
+            }
+        }
+
+    </script>
+    <!-- JavaScript ends here -->
+
+</body>
+</html>

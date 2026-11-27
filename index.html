@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scholarship Eligibility Assistant</title>
+
+    <style>
+
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f8ff;
+            color: #222;
+        }
+
+
+        /* Navigation Bar */
+        header {
+            background-color: #123b70;
+            padding: 18px 7%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #ffd166;
+        }
+
+
+        /* Home Section */
+        .hero {
+            min-height: 430px;
+            background-color: #e3edff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            color: #123b70;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #444;
+        }
+
+
+        /* Button */
+        .main-btn {
+            display: inline-block;
+            background-color: #1769aa;
+            color: white;
+            padding: 14px 28px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .main-btn:hover {
+            background-color: #0d477a;
+        }
+
+
+        /* Features Section */
+        .features {
+            padding: 55px 7%;
+            text-align: center;
+        }
+
+        .features h2,
+        .how-it-works h2 {
+            font-size: 30px;
+            color: #123b70;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .feature-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background-color: white;
+            padding: 30px 20px;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card h3 {
+            color: #1769aa;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+
+        /* How It Works */
+        .how-it-works {
+            background-color: #e3edff;
+            padding: 50px 7%;
+            text-align: center;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .step {
+            background-color: white;
+            padding: 25px;
+            width: 230px;
+            border-radius: 8px;
+        }
+
+        .step h3 {
+            color: #1769aa;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+
+        /* Footer */
+        footer {
+            background-color: #123b70;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer h3 {
+            margin-bottom: 12px;
+        }
+
+
+        /* Mobile Design */
+        @media (max-width: 600px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+
+        <nav class="navbar">
+
+            <h2 class="logo">Scholarship Assistant</h2>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="student.html">Student Details</a></li>
+
+                <li><a href="scholarships.html">Scholarships</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Home Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Find the Right Scholarship for Your Future</h1>
+
+            <p>
+                Discover scholarships that match your academic
+                performance and personal details.
+                Make your educational journey easier with
+                Scholarship Eligibility Assistant.
+            </p>
+
+            <a href="student.html" class="main-btn">
+                Find Scholarships
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features">
+
+        <h2>What We Offer</h2>
+
+        <p class="section-description">
+            Everything you need to discover scholarship opportunities.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <h3>Student Profile</h3>
+
+                <p>
+                    Enter your academic details, course,
+                    marks and family income.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>Eligibility Check</h3>
+
+                <p>
+                    Check which scholarships match
+                    your academic and personal details.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <h3>Scholarship Details</h3>
+
+                <p>
+                    View scholarship requirements,
+                    important information and deadlines.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+
+                <h3>01</h3>
+
+                <p>Enter your student details.</p>
+
+            </div>
+
+
+            <div class="step">
+
+                <h3>02</h3>
+
+                <p>Check your scholarship eligibility.</p>
+
+            </div>
+
+
+            <div class="step">
+
+                <h3>03</h3>
+
+                <p>Explore matching scholarships.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>Scholarship Eligibility Assistant</h3>
+
+        <p>
+            Helping students discover better educational opportunities.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
